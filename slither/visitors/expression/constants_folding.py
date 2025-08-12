@@ -357,6 +357,7 @@ class ConstantFolding(ExpressionVisitor):
             # User defined type .wrap call handled in _post_call_expression
             return
         elif (
+            hasattr(expression.expression, 'value') and
             isinstance(expression.expression.value, Contract)
             and expression.member_name in expression.expression.value.variables_as_dict
             and expression.expression.value.variables_as_dict[expression.member_name].is_constant
